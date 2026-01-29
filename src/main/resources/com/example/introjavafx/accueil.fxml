@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.introjavafx.HelloController">
+   <children>
+      <Pane prefHeight="400.0" prefWidth="193.0" style="-fx-background-color: black;">
+         <children>
+            <Label layoutX="36.0" text="GESTION" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="35.0" />
+               </font>
+            </Label>
+            <Label layoutX="14.0" layoutY="54.0" text="Nom:" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <TextField fx:id="name" layoutX="14.0" layoutY="80.0" />
+            <Button layoutX="12.0" layoutY="361.0" mnemonicParsing="false" onAction="#addUser" text="Ajouter" />
+            <Label layoutX="16.0" layoutY="104.0" text="Role:" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <ComboBox fx:id="role" layoutX="14.0" layoutY="130.0" prefWidth="150.0" />
+            <Label layoutX="16.0" layoutY="156.0" text="Username:" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <TextField fx:id="username" layoutX="15.0" layoutY="182.0" />
+            <Label layoutX="17.0" layoutY="208.0" text="Email:" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <TextField fx:id="email" layoutX="16.0" layoutY="234.0" />
+            <Label layoutX="17.0" layoutY="262.0" text="Password:" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <TextField fx:id="password" layoutX="17.0" layoutY="288.0" />
+         </children>
+      </Pane>
+      <Pane layoutX="193.0" prefHeight="400.0" prefWidth="594.0" style="-fx-background-color: white;">
+         <styleClass>
+            <String fx:value="ADMIN" />
+            <String fx:value="USER" />
+         </styleClass>
+         <children>
+            <Label text="Utilisateur">
+               <font>
+                  <Font name="System Bold" size="35.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tableUser" layoutX="14.0" layoutY="81.0" onMouseClicked="#getSelected" prefHeight="200.0" prefWidth="571.0">
+              <columns>
+                <TableColumn fx:id="colId" prefWidth="28.333343505859375" text="id" />
+                 <TableColumn fx:id="colName" prefWidth="139.0" text="Nom" />
+                 <TableColumn fx:id="colRole" prefWidth="75.66668701171875" text="Role" />
+                 <TableColumn fx:id="colUsername" prefWidth="137.0" text="Username" />
+                 <TableColumn fx:id="colEmail" prefWidth="188.6666259765625" text="email" />
+              </columns>
+            </TableView>
+            <Button layoutX="97.0" layoutY="337.0" mnemonicParsing="false" text="Modifier">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Button>
+            <Button layoutX="374.0" layoutY="337.0" mnemonicParsing="false" onAction="#deleteUser" text="Supprimer">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Button>
+         </children></Pane>
+   </children>
+</AnchorPane>
