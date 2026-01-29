@@ -67,7 +67,7 @@
                  <TableColumn fx:id="colEmail" prefWidth="188.6666259765625" text="email" />
               </columns>
             </TableView>
-            <Button layoutX="97.0" layoutY="337.0" mnemonicParsing="false" text="Modifier">
+            <Button layoutX="97.0" layoutY="337.0" mnemonicParsing="false" onAction="#updateUser" text="Modifier">
                <font>
                   <Font size="20.0" />
                </font>
@@ -75,6 +75,11 @@
             <Button layoutX="374.0" layoutY="337.0" mnemonicParsing="false" onAction="#deleteUser" text="Supprimer">
                <font>
                   <Font size="20.0" />
+               </font>
+            </Button>
+            <Button layoutX="467.0" layoutY="13.0" mnemonicParsing="false" onAction="#logOut" style="-fx-background-color: red;" text="Deconnection" textFill="WHITE">
+               <font>
+                  <Font size="16.0" />
                </font>
             </Button>
          </children></Pane>

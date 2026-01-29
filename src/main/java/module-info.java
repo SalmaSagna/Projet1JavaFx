@@ -11,6 +11,7 @@ module com.example.introjavafx {
     requires eu.hansolo.tilesfx;
     requires com.almasb.fxgl.all;
     requires java.sql;
+    requires java.desktop;
 
     opens com.example.introjavafx to javafx.fxml;
     opens com.example.introjavafx.Model to javafx.base, javafx.fxml;//l'autorisation pour que JavaFX puisse "lire" le dossier Model.

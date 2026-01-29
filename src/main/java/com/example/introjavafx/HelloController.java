@@ -2,17 +2,26 @@ package com.example.introjavafx;
 
 import com.example.introjavafx.DAO.DbUser;
 import com.example.introjavafx.Model.Utilisateur;
-import javafx.beans.Observable;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
 
-import java.util.Scanner;
+import javafx.scene.Node;
+import javafx.scene.Scene;
+import javafx.event.ActionEvent;
+import java.io.IOException;
+
+//import java.awt.event.ActionEvent;
+
 
 public class HelloController {
     static DbUser dbUser = new DbUser();
+
     @FXML
     private Label welcomeText;
 
@@ -44,10 +53,10 @@ public class HelloController {
 
     @FXML
     private TableColumn<Utilisateur,String> colUsername;
-    ;
+
 
     @FXML
-    private TableColumn<Utilisateur,String> colEmail;;
+    private TableColumn<Utilisateur,String> colEmail;
 
     @FXML
     private TableView<Utilisateur> tableUser;
@@ -105,12 +114,13 @@ public class HelloController {
         }
 
         if (password.getText().length() < 6) {
-            welcomeText.setText("Erreur : Le mot de passe doit faire au moins 6 caractères !");
+            System.out.println("Erreur : Le mot de passe doit faire au moins 6 caractères !");
             return;
         }
 
         dbUser.addUser(user);
         System.out.println("Utilisateur ajouté avec succé");
+        refreshTable();
     }
 
     @FXML
@@ -139,6 +149,62 @@ public class HelloController {
             System.out.println("Utilisateur supprimé !");
         } else {
             System.out.println("Veuillez sélectionner un utilisateur dans le tableau.");
+        }
+    }
+
+    @FXML
+    public void updateUser() {
+        Utilisateur selected = tableUser.getSelectionModel().getSelectedItem();
+        if (selected != null) {
+            if (name.getText().isEmpty()) {
+                System.out.println("Erreur : Le nom est obligatoire !");
+                return;
+            }
+
+            if (role.getValue().equals("** Selectionner **")) {
+                System.out.println("Erreur : Veuillez choisir un role valide !");
+                return;
+            }
+
+            if (username.getText().length() < 4) {
+                System.out.println("Erreur : Username invalide");
+                return;
+            }
+
+            if (email.getText().isEmpty() || !(email.getText().matches("^[\\w.-]+@[\\w.-]+\\.[a-z]{2,}$"))) {
+                System.out.println("Erreur : L'email doit etre du type exemple@domaine.com et non vide !");
+                return;
+            }
+
+            if (password.getText().length() < 6) {
+                System.out.println("Erreur : Le mot de passe doit faire au moins 6 caractères !");
+                return;
+            }
+            dbUser.updateUser(selected.getId(),role.getValue(),name.getText(),username.getText(),email.getText(),password.getText());
+            refreshTable();
+            System.out.println("Modification réussie !");
+        }
+    }
+
+    @FXML
+    public void logOut(ActionEvent event) {
+        try {
+            // 1. Charger le fichier FXML de la page de connexion
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("connection.fxml"));
+            Parent root = loader.load();
+
+            // 2. Récupérer la fenêtre actuelle (Stage)
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+            // 3. Afficher la scène de connexion
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+
+            System.out.println("Déconnexion réussie !");
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.out.println("Erreur lors de la déconnexion : " + e.getMessage());
         }
     }
 

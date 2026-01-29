@@ -79,7 +79,7 @@ public class DbUser {
         return null;
     }
 
-    public void updateUser(int id, String role, String name, String username, String email, String password){
+    public void updateUser(int id, String role, String name, String username, String email, String passwordd){
         Utilisateur u =getUserById(id);
         try(Connection connection = DriverManager.getConnection(url,user,password);
             PreparedStatement stmt = connection.prepareStatement("UPDATE utilisateurs SET role=?,name=?,username=?,email=?,password=? WHERE id=?");
@@ -96,14 +96,14 @@ public class DbUser {
             if (email.isEmpty()){
                 email=u.getEmail();
             }
-            if (password.isEmpty()){
-                password=u.getPassword();
+            if (passwordd.isEmpty()){
+                passwordd=u.getPassword();
             }
             stmt.setString(1,role);
             stmt.setString(2,name);
             stmt.setString(3,username);
             stmt.setString(4,email);
-            stmt.setString(5,password);
+            stmt.setString(5,passwordd);
             stmt.setInt(6,id);
             stmt.executeUpdate();
         } catch (SQLException e) {
@@ -136,5 +136,24 @@ public class DbUser {
             System.out.println(e.getMessage());
         }
         return false;
+    }
+
+
+
+    public Utilisateur userLogin(String username, String passwordd){
+        try (Connection connection = DriverManager.getConnection(url,user,password);
+             PreparedStatement stmt = connection.prepareStatement("SELECT * FROM utilisateurs WHERE username=? AND password=?")){
+            stmt.setString(1,username);
+            stmt.setString(2,passwordd);
+            ResultSet resultSet = stmt.executeQuery();
+            if(resultSet.next()){
+                Utilisateur u = new Utilisateur(resultSet.getInt("id"),resultSet.getString("role"),resultSet.getString("name"),resultSet.getString("username"),resultSet.getString("email"),resultSet.getString("password"));
+                return u;
+            }
+
+        }catch (SQLException e){
+            System.out.println(e.getMessage());
+        }
+        return null;
     }
 }

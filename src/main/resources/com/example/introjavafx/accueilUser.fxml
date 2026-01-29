@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.introjavafx.HelloControllerProduct">
+   <children>
+      <Pane prefHeight="400.0" prefWidth="193.0" style="-fx-background-color: black;">
+         <children>
+            <Label layoutX="36.0" text="GESTION" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="35.0" />
+               </font>
+            </Label>
+            <Label layoutX="14.0" layoutY="82.0" text="Libelle:" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <TextField fx:id="libelle" layoutX="14.0" layoutY="113.0" />
+            <Button layoutX="46.0" layoutY="337.0" mnemonicParsing="false" onAction="#addProduct" text="Ajouter">
+               <font>
+                  <Font size="20.0" />
+               </font></Button>
+            <Label layoutX="16.0" layoutY="157.0" text="Prix:" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <TextField fx:id="prix" layoutX="15.0" layoutY="188.0" />
+            <Label layoutX="17.0" layoutY="233.0" text="Quantité:" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+            <TextField fx:id="quantite" layoutX="16.0" layoutY="264.0" />
+         </children>
+      </Pane>
+      <Pane layoutX="193.0" prefHeight="400.0" prefWidth="594.0" style="-fx-background-color: white;">
+         <styleClass>
+            <String fx:value="ADMIN" />
+            <String fx:value="USER" />
+         </styleClass>
+         <children>
+            <Label text="Produit">
+               <font>
+                  <Font name="System Bold" size="35.0" />
+               </font>
+            </Label>
+            <TableView fx:id="tableProduct" layoutX="14.0" layoutY="81.0" onMouseClicked="#getSelected" prefHeight="200.0" prefWidth="571.0">
+              <columns>
+                <TableColumn fx:id="colIdP" prefWidth="28.333343505859375" text="id" />
+                 <TableColumn fx:id="colLibelle" prefWidth="299.0" text="Libelle" />
+                 <TableColumn fx:id="colPrix" prefWidth="122.0" text="Prix" />
+                 <TableColumn fx:id="colQuantite" prefWidth="120.0" text="Quantité" />
+              </columns>
+            </TableView>
+            <Button layoutX="97.0" layoutY="337.0" mnemonicParsing="false" onAction="#updateProduct" text="Modifier">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Button>
+            <Button layoutX="374.0" layoutY="337.0" mnemonicParsing="false" onAction="#deleteProduct" text="Supprimer">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Button>
+            <Button layoutX="458.0" layoutY="9.0" mnemonicParsing="false" onAction="#logOut" style="-fx-background-color: red;" text="Deconnection" textFill="WHITE">
+               <font>
+                  <Font size="16.0" />
+               </font>
+            </Button>
+         </children></Pane>
+   </children>
+</AnchorPane>

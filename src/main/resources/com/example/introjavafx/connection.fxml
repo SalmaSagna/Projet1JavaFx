@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.introjavafx.HelloConnection">
+   <children>
+      <Label layoutX="38.0" layoutY="14.0" text="Connection">
+         <font>
+            <Font name="System Bold" size="35.0" />
+         </font>
+      </Label>
+      <Label layoutX="147.0" layoutY="131.0" text="Username:">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <Label layoutX="147.0" layoutY="223.0" text="Mot de pass:">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
+      <TextField fx:id="username" layoutX="304.0" layoutY="134.0" />
+      <Button layoutX="318.0" layoutY="311.0" mnemonicParsing="false" onAction="#connection" text="Se Connecter">
+         <font>
+            <Font size="20.0" />
+         </font>
+      </Button>
+      <PasswordField fx:id="password" layoutX="304.0" layoutY="226.0" />
+      <Label fx:id="errorLabel" layoutX="147.0" layoutY="88.0" textFill="RED">
+         <font>
+            <Font size="16.0" />
+         </font>
+      </Label>
+   </children>
+</AnchorPane>
